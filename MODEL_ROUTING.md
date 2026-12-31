@@ -48,7 +48,7 @@
 |---|---|---|
 | `< 0.5` | easy | цепочка OpenRouter (`nvidia/nemotron…`), Hydra — только если цепочка упала |
 | `0.5 … 0.79` | medium | Hydra `glm-5.2` |
-| `≥ 0.8` | hard | Hydra `hydra-gemini-pro` |
+| `≥ 0.8` | hard | Hydra `gemini-4-hydrogen` |
 
 Пороги — в `SYSTEMONE_CONFIG.thresholds` (`jev.js`). Модели уровней — в
 `pickRouteByComplexity`, там же меняются без правок остального кода.
@@ -77,8 +77,8 @@ Smart/Full Hydra Mode и старых значений `chatbot_memory_provider`
 запускает fallback. Vercel `maxDuration = 60` остаётся внешним предохранителем.
 
 После исходного варианта перебираются **все остальные без повторов**:
-OpenRouter → GLM-5.2 → Gemini Pro; GLM-5.2 → OpenRouter → Gemini Pro;
-Gemini Pro → GLM-5.2 → OpenRouter. Внутри OpenRouter дополнительно работают три
+OpenRouter → GLM-5.2 → Gemini 4 Hydrogen; GLM-5.2 → OpenRouter → Gemini 4 Hydrogen;
+Gemini 4 Hydrogen → GLM-5.2 → OpenRouter. Внутри OpenRouter дополнительно работают три
 Nemotron, поэтому максимум пять обращений. OpenRouter переключает следующую модель
 при 429/503, других HTTP 5xx, сетевых ошибках и idle-таймауте; HTTP 4xx, означающие
 ошибку запроса или авторизации, внутри его цепочки не перебираются. Если вся

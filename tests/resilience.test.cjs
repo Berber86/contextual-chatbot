@@ -118,18 +118,18 @@ test('резерв проходит все три варианта в поряд
   const scenarios = [
     {
       options: { route: { provider: 'openrouter', model: null } },
-      succeed: 'hydra-gemini-pro',
-      expected: ['or-1', 'glm-5.2', 'hydra-gemini-pro'],
+      succeed: 'gemini-4-hydrogen',
+      expected: ['or-1', 'glm-5.2', 'gemini-4-hydrogen'],
     },
     {
       options: {},
-      succeed: 'hydra-gemini-pro',
-      expected: ['glm-5.2', 'or-1', 'hydra-gemini-pro'],
+      succeed: 'gemini-4-hydrogen',
+      expected: ['glm-5.2', 'or-1', 'gemini-4-hydrogen'],
     },
     {
-      options: { route: { provider: 'hydra', model: 'hydra-gemini-pro' } },
+      options: { route: { provider: 'hydra', model: 'gemini-4-hydrogen' } },
       succeed: 'or-1',
-      expected: ['hydra-gemini-pro', 'glm-5.2', 'or-1'],
+      expected: ['gemini-4-hydrogen', 'glm-5.2', 'or-1'],
     },
   ];
 
@@ -162,11 +162,11 @@ test('после отказа всех вариантов сохраняется
     error => {
       assert.equal(error.name, 'AllModelsFailedError');
       assert.equal(error.attempts.length, 3);
-      assert.equal(error.attempts[2].model, 'hydra-gemini-pro');
+      assert.equal(error.attempts[2].model, 'gemini-4-hydrogen');
       return true;
     }
   );
-  assert.deepEqual(models, ['or-1', 'glm-5.2', 'hydra-gemini-pro']);
+  assert.deepEqual(models, ['or-1', 'glm-5.2', 'gemini-4-hydrogen']);
 });
 
 test('ручная отмена сохраняет AbortError и не запускает fallback', async () => {

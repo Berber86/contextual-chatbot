@@ -2653,7 +2653,7 @@ async function streamResponse(messages, onChunk, onComplete, options = {}) {
     const smart = isSmartMode() || isFullHydraMode();
     const openRouter = { provider: 'openrouter', model: null, label: 'OpenRouter' };
     const glm = { provider: 'hydra', model: CONFIG.model_chat, label: `Hydra ${CONFIG.model_chat}` };
-    const gemini = { provider: 'hydra', model: 'hydra-gemini-pro', label: 'Hydra Gemini Pro' };
+    const gemini = { provider: 'hydra', model: 'gemini-4-hydrogen', label: 'Hydra Gemini 4 Hydrogen' };
 
     // Три разных варианта без повторов. Внутри OpenRouter остаётся его цепочка Nemotron.
     let attempts;

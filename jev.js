@@ -200,7 +200,7 @@ function pickRouteByComplexity(score, provider) {
     if (score < thresholds.hard) {
         return { tier: 'medium', provider: 'hydra', model: 'glm-5.2', score, label: 'GLM 5.2' };
     }
-    return { tier: 'hard', provider: 'hydra', model: 'hydra-gemini-pro', score, label: 'Gemini Pro' };
+    return { tier: 'hard', provider: 'hydra', model: 'gemini-4-hydrogen', score, label: 'Gemini 4 Hydrogen' };
 }
 
 // ==================== АРХЕТИП ОТВЕТА И ВОПРОС ====================
