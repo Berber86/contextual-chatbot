@@ -140,7 +140,7 @@ test('границы трёх уровней: 0.5 и 0.8', () => {
   assert.equal(route(0.5).model, 'glm-5.2');
   assert.equal(route(0.79).tier, 'medium');
   assert.equal(route(0.8).tier, 'hard', 'ровно 0.8 — уже сильный');
-  assert.equal(route(0.8).model, 'hydra-gemini-pro');
+  assert.equal(route(0.8).model, 'gemini-4-hydrogen');
   assert.equal(route(0.99).tier, 'hard');
   assert.equal(route(NaN), null, 'без оценки маршрута нет');
 });
@@ -161,7 +161,7 @@ test('совет собирает маршрут и не тащит в него 
 
   const plan = await run(context, 'resolveCouncil("Как мне объяснить это руководителю?", [], {})');
   assert.equal(plan.route.tier, 'hard');
-  assert.equal(plan.route.model, 'hydra-gemini-pro');
+  assert.equal(plan.route.model, 'gemini-4-hydrogen');
   assert.equal(plan.complexity, 0.8);
   assert.equal(plan.needsMemory, 0.7);
   assert.equal(Object.prototype.hasOwnProperty.call(plan.route, 'text'), false, 'jev не приносит пользовательский текст');
@@ -244,8 +244,8 @@ test('стриминг берёт модель из маршрута, а не и
   });
   vm.runInContext(match[0], context);
 
-  await run(context, `streamHydraSmart([{ role: 'user', content: 'x' }], () => {}, () => {}, { route: { provider: 'hydra', model: 'hydra-gemini-pro' } })`);
-  assert.equal(bodies[0].model, 'hydra-gemini-pro', 'сложный ход идёт в Gemini Pro');
+  await run(context, `streamHydraSmart([{ role: 'user', content: 'x' }], () => {}, () => {}, { route: { provider: 'hydra', model: 'gemini-4-hydrogen' } })`);
+  assert.equal(bodies[0].model, 'gemini-4-hydrogen', 'сложный ход идёт в Gemini 4 Hydrogen');
   assert.equal(bodies[0].route, undefined, 'маршрут не утекает в тело запроса');
 
   await run(context, `streamHydraSmart([{ role: 'user', content: 'x' }], () => {}, () => {}, {})`);
